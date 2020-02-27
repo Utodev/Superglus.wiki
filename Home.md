@@ -8,7 +8,7 @@
   * [[¿Qué es Superglús?]]
   * [[¿Qué es ngpaws?]]
   * [[Requisitos]]
-  * [[Descargas]]
+  * [Descargas](http://www.caad.es/superglus/doku.php/descargas)
   * [[Foro]]
   * [[http://superglus.blogspot.com|Blog]]
   * [[FAQ]]
