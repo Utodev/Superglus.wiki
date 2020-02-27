@@ -1,0 +1,5 @@
+- El compilador de Superglús (SPG) tiene licencia GPL v2 o superior.
+- El editor (IDE) tiene licencia GPL v2 o superior.
+- Las librerías pgl que se incluyen en cada aventura y los plugin tienen licencia MIT.
+- La documentación tiene licencia CC-BY-SA.
+- La base de datos de inicio es de dominio público.
