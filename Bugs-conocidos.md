@@ -2,7 +2,7 @@
 
 El editor de Windows no hace scroll a la derecha cuando nos salimos por ese lado. Lamentablemente esto es un bug del componente SynEdit que se utiliza, y está pendiente de solución por parte de los desarrolladores en el momento de editar Superglús 1.1.
 
-El condacto CHANCE tiene una posibilidad de superar el valor ligeramente mayor a la que debiera. La documentación del condacto era imprecisa además. La solución, [[solucionar_el_bug_de_chance:aquí]].
+El condacto CHANCE tiene una posibilidad de superar el valor ligeramente mayor a la que debiera. La documentación del condacto era imprecisa además. La solución, [aquí](solucionar_el_bug_de_chance).
 
 ### Versión 1.0
 
