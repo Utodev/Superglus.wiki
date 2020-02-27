@@ -26,33 +26,33 @@
 
 Si ya sabes usar Superglús, aquí hay información de uso habitual. En caso contrario, pasa al siguiente apartado porque no vas a entender nada de esto.
 
-  * [[Condactos:Condactos]]
-  * [[Varios:Tabla de flags del sistema]]
-  * [[Varios:Secuencias de escape]]
-  * [[Varios:Mensajes del sistema]]
-  * [[Varios:El ciclo principal del juego]]
-  * [[Varios:El debugger]]
+  * [[Condactos]]
+  * [[Tabla de flags del sistema]]
+  * [[Secuencias de escape]]
+  * [[Mensajes del sistema]]
+  * [[El ciclo principal del juego]]
+  * [[El debugger]]
 
 
 # Documentación General
 
 Se recomienda la lectura de la documentación en este orden:
 
-  - [[manuales:introduccion:Introducción]]
-  - [[manuales:editor:Editor]]
-  - [[manuales:guia_tecnica:Guía técnica]]
-  - [[manuales:codegen:Generador de Puzzles]]
-  - [[manuales:graficos_y_sonido:Gráficos y sonido]]
-  - [[manuales:txtpaws:txtpaws]]
-  - [[varios:Entendiendo la Librería Base]]
+  - [[introduccion:Introducción]]
+  - [[Editor]]
+  - [[Guía técnica]]
+  - [[Generador de Puzzles]]
+  - [[Gráficos y sonido]]
+  - [[txtpaws]]
+  - [[Entendiendo la Librería Base]]
 
 
 Además, en la carpeta de ejemplos de la instalación de Superglús podéis encontrar ejemplos para el generador de puzzles, e incluso aventuras completas cuyos autores han querido facilitar los fuentes para ayudar a otros autores.
 # Otros Tutoriales 
 
-  * [[Tutoriales:La Torre]]
-  * [[Tutoriales:Conversaciones por menús]]
-  * [[Tutoriales:Tutorial en Video]]
+  * [[Tutoriales - La Torre]]
+  * [[Tutoriales - Conversaciones por menús]]
+  * [[Tutoriales - Tutorial en Video]]
 
 
 # Aventuras hechas con Superglús y Códigos fuente 
