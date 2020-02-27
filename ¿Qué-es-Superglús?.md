@@ -1,5 +1,3 @@
-# ¿Qué es Superglús? 
-
 Superglús es un lenguaje de programación de aventuras conversacionales, también conocidas como "Interactive fiction".
 
 El sistema de creación de aventuras de Superglús está basado en el compilador Paguaglús de YokiYoki, que a su vez es un compilador que nace con el objetivo de emular el funcionamiento del sistema de creación de aventuras para Spectrum y Amstrad CPC "PAWS" (Professional Adventure Writing System).
