@@ -1,0 +1,1 @@
+Puedes contactar con la persona que mantiene Superglús en twitter (@utodev) o Telegram (@csgut). Por favor no esperéis respuesta inmediata en Telegram.
