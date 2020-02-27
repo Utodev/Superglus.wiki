@@ -10,7 +10,7 @@
   * [[Requisitos]]
   * [Descargas](http://www.caad.es/superglus/doku.php/descargas)
   * [[Foro]]
-  * [[http://superglus.blogspot.com|Blog]]
+  * [Blog](http://superglus.blogspot.com)
   * [[FAQ]]
   * [[Contacto]]
   * [[Bugs conocidos]]
