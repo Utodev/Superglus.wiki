@@ -1,10 +1,9 @@
 
-====== Principal ======
 
 
-Nota importante: aunque Superglús es un sistema totalmente funcional y el autor (@uto_dev) facilita soporte en los foros de CAAD, el desarrollo de Superglús está prácticamente detenido, debido a la aparición de ngPAWS, del mismo autor, que es una variación de Superglús que genera aventuras en formato web que por tanto no requieren más intérprete que un navegador. La evolución de Superglús es por tanto ngPAWS, y todas las novedades se están concentrando en él, si bien se han creado algunas extensiones tras la publicación del último Superglús (los ----podéis ver en Github : https://github.com/Utodev/Superglus)
+**Nota**: _aunque Superglús es un sistema totalmente funcional y el autor (@uto_dev) facilita soporte en twitter o Telegram, el desarrollo de Superglús está prácticamente detenido, debido a la aparición de ngPAWS, del mismo autor, que es una variación de Superglús que genera aventuras en formato web que por tanto no requieren más intérprete que un navegador. La evolución de Superglús es por tanto ngPAWS, y todas las novedades se están concentrando en él, si bien se han creado algunas extensiones tras la publicación del último Superglús (los ----podéis ver en Github : https://github.com/Utodev/Superglus)_
 
-
+# Principal 
 
   * [[¿Qué es Superglús?]]
   * [[¿Qué es ngpaws?]]
