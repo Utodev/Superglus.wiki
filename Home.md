@@ -1,9 +1,9 @@
 
 ====== Principal ======
 
-------
+
 Nota importante: aunque Superglús es un sistema totalmente funcional y el autor (@uto_dev) facilita soporte en los foros de CAAD, el desarrollo de Superglús está prácticamente detenido, debido a la aparición de ngPAWS, del mismo autor, que es una variación de Superglús que genera aventuras en formato web que por tanto no requieren más intérprete que un navegador. La evolución de Superglús es por tanto ngPAWS, y todas las novedades se están concentrando en él, si bien se han creado algunas extensiones tras la publicación del último Superglús (los ----podéis ver en Github : https://github.com/Utodev/Superglus)
-------
+
 
 
   * [[¿Qué es Superglús?]]
@@ -23,7 +23,7 @@ Nota importante: aunque Superglús es un sistema totalmente funcional y el autor
 
 
 
-====== Ayuda Rápida ======
+# Ayuda Rápida
 
 Si ya sabes usar Superglús, aquí hay información de uso habitual. En caso contrario, pasa al siguiente apartado porque no vas a entender nada de esto.
 
@@ -35,7 +35,7 @@ Si ya sabes usar Superglús, aquí hay información de uso habitual. En caso con
   * [[Varios:El debugger]]
 
 
-====== Documentación General ======
+# Documentación General
 
 Se recomienda la lectura de la documentación en este orden:
 
@@ -49,14 +49,14 @@ Se recomienda la lectura de la documentación en este orden:
 
 
 Además, en la carpeta de ejemplos de la instalación de Superglús podéis encontrar ejemplos para el generador de puzzles, e incluso aventuras completas cuyos autores han querido facilitar los fuentes para ayudar a otros autores.
-====== Otros Tutoriales ======
+# Otros Tutoriales 
 
   * [[Tutoriales:La Torre]]
   * [[Tutoriales:Conversaciones por menús]]
   * [[Tutoriales:Tutorial en Video]]
 
 
-====== Aventuras hechas con Superglús y Códigos fuente ======
+# Aventuras hechas con Superglús y Códigos fuente 
 
 
 Podéis encontrar aventuras hechas con Superglús en este enlace en wikicaad : [[http://wiki.caad.es/Categor%C3%ADa:Aventuras_Supergl%C3%BAs|Aventuras Superglús]]
@@ -68,12 +68,12 @@ Además, están las fuentes completas de Colditz (imagenes y sonidos incluidos) 
 Y por último, hay una demo de combates roleros aqui: [[http://www.caad.es/superglus/ficheros/combattest.TXP|Fuentes demo combates]]. Ver este [[http://foro.caad.es/viewtopic.php?f=6&t=4967&p=60643#p60643|este hilo]] para comprenderlo mejor.
 
 
-====== Avanzado ======
+# Avanzado
 
   * [[manuales:plugins:Manual del programador de plugins]] (Sólo si tenéis experiencia en programación en lenguaje ensamblador)
 
 
-====== Agradecimientos ======
+# Agradecimientos
 
   * A Yokiyoki, por crear Paguaglús, sin el cual Superglús habría sido imposible, y por seguir ayudando cuando las cosas son difíciles.
   * A Baltasar, por crear txtpaws, sin el cual Superglús sería un engendro del abismo, y por su apoyo, ideas y los fuentes de ejemplo.
