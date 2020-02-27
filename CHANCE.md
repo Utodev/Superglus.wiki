@@ -4,7 +4,7 @@ Se cumple si el tanto por ciento es menor a un número del 0 al 99 obtenido alea
 
 
 Ejemplo:
-<code>
+``` 
 TIRAR DADO
  AT lCasino
  CHANCE 10
@@ -12,7 +12,7 @@ TIRAR DADO
  MUL fApuesta 2
  SUB fDinero fApuesta
  DONE
-</code>
+```
  
 
 
