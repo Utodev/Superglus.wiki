@@ -1,0 +1,1 @@
+Podéis reportar bugs en Superglús en el apartado Issues de este respositorio en Github.
