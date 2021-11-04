@@ -63,14 +63,14 @@ Podéis encontrar aventuras hechas con Superglús en este enlace en wikicaad : [
 
 Así mismo, hay varios códigos fuente de aventuras que os pueden servir de ejemplo. En la instalación de Superglús van tres de ellos (Naufrago, McArras Quest y Rudolphine Rur).
 
-Además, están las fuentes completas de Colditz (imagenes y sonidos incluidos) en el apartado de [[Descargas]].
+Además, están las fuentes completas de Colditz (imágenes y sonidos incluidos) en el apartado de [[Descargas]].
 
-Y por último, hay una demo de combates roleros aqui: [[http://www.caad.es/superglus/ficheros/combattest.TXP|Fuentes demo combates]]. Ver este [[http://foro.caad.es/viewtopic.php?f=6&t=4967&p=60643#p60643|este hilo]] para comprenderlo mejor.
+Y por último, hay una demo de combates roleros aqui: [Fuentes demo combates](http://www.ngpaws.com/superglus/ficheros/combattest.TXP). Ver este [este hilo del foro](http://foro.caad.es/viewtopic.php?f=6&t=4967&p=60643#p60643) para comprenderlo mejor.
 
 
 # Avanzado
 
-  * [[manuales:plugins:Manual del programador de plugins]] (Sólo si tenéis experiencia en programación en lenguaje ensamblador)
+  * [[Manual del programador de plugins]] (Sólo si tenéis experiencia en programación en lenguaje ensamblador)
 
 
 # Agradecimientos
