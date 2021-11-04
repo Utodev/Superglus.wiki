@@ -742,7 +742,7 @@ Y menos mal que acabamos con el bendito pájaro. Es complicado, pero te enseñar
 
 Este perro lo ponemos para complicar el juego un poco más. Simplemente seguirá al jugador donde quiera que vaya y espantará al pajarito. Como no se espera que el perro se suba al árbol, debemos impedir que el jugador pueda tentar al pájaro con el emparedado desde la rama. Para hacer eso disponemos que cualquier objeto que se suelte desde la rama del árbol caiga hasta el suelo. El jugador se puede desembarazar del maldito perro poniéndole la cadena y amarrándola al banco. Además, el jugador puede "hablar" al perro, lo cual le dará otro medio para desembarazarse de él, diciéndole que se SIENTE o que se QUEDE.
 
-Antes de examinar las entradas en las tablas de Procesos y Respuestas., necesitamos tener el control del perro por medio de las siguientes palabras en el vocabulario. Poned los números que prefiráis y que estén libres ((Nota: es posible que en versiones posteriores de la [[glosario:librería de inicio]] de Superglús a la escritura de este manual algunos de los verbos ya estén de base, comprobar que no es así antes de añadirlos)):
+Antes de examinar las entradas en las tablas de Procesos y Respuestas., necesitamos tener el control del perro por medio de las siguientes palabras en el vocabulario. Poned los números que prefiráis y que estén libres ((Nota: es posible que en versiones posteriores de la [[librería de inicio]] de Superglús a la escritura de este manual algunos de los verbos ya estén de base, comprobar que no es así antes de añadirlos)):
 
   * Verbos: ATAR, DESATAR, SENTAR, QUEDAR, VEN
   * Nombres: AQUI
@@ -969,7 +969,7 @@ DESATAR _
 ```
 
 
-[[CREATE]]: Es una acción que debe ser seguida por un número de objeto (o [[glosario:identificador]]. Ello causa que el objeto aparezca en la posición donde está el jugador.
+[[CREATE]]: Es una acción que debe ser seguida por un número de objeto (o [[identificador]]. Ello causa que el objeto aparezca en la posición donde está el jugador.
 
 [[GET]]: Es una acción que si está seguida por un número de objeto, intenta coger el objeto especificado.
 
