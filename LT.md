@@ -1,3 +1,3 @@
-### LT[[flagno]] valor
+### LT [[flagno]] valor
 
 La condición se cumple si el valor del flag es menor que "valor".
