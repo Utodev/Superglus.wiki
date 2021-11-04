@@ -1,3 +1,3 @@
 ### ISMUSIC
 
-Esta condición se cumple si hay un fichero sonando por el canal de música.
+Esta condición se cumple si hay una melodía sonando por el canal de música.
