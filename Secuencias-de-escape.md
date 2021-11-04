@@ -62,4 +62,4 @@ Es sustituido por un espacio, para evitar problemas en editores como el de Super
 
 ### Escribiendo los caracteres especiales 
 
-En caso de querer escribir los caracteres que forman alguna de estas secuencias de escape, deberemos preceder el carácter del símbolo '\'. Es decir, si lo que queremos es escribir un asterisco, ponemos \*. En el caso de querer escribir el carácter '\' deberemos ponerlo tres veces: '\\\'
+En caso de querer escribir los caracteres que forman alguna de estas secuencias de escape, deberemos preceder el carácter del símbolo '\'. Es decir, si lo que queremos es escribir un asterisco, ponemos \*. En el caso de querer escribir el carácter '\' deberemos ponerlo tres veces: '\\\\\\\\\'
