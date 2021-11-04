@@ -22,7 +22,8 @@ Superglús asignará al último flag que hemos consultado dicho valor. Si no se 
 
 Así, esta es una secuencia normal en un debug:
 
-```>@100
+```
+>@100
 
 Flag 100 = 0
 
@@ -32,6 +33,7 @@ Asignado valor.
 
 >@100
 
-Flag 100 = 20```
+Flag 100 = 20
+```
 
-Modificar algunos de los [[flags del sistema]] puede ser interesante en determinados casos, no os vendrá mal entenderlos.
+* Modificar algunos de los [[flags del sistema]] puede ser interesante en determinados casos, no os vendrá mal entenderlos.
