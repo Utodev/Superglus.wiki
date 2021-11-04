@@ -257,7 +257,7 @@ que es la manera tradicional de definirlos.
 
 Obviamente, por comodidad, recomendamos el uso de ATTR. La librería base que se incluye desde Superglús 1.1 incluye las constantes aLight, aWear, aContainer y aNPC para facilitar el uso.
 
-===== NPCs =====
+## NPCs
 
 Superglús, desde la versión 1.1, tiene un soporte de NPCs (PSIs) que se basa en la librería base, en nuevos condactos y en modificación de condactos existentes.
 
@@ -267,7 +267,7 @@ Por otro lado, algunos condactos como OBJAT, LISTAT, DOALL, etc. por defecto no 
 
 Si por alguna razón el programador quiere que estos condactos sigan funcionando como siempre (con todos los objetos, NPCs incluidos) deberá cambiarse el valor del bit 3 del flag 12 (BCLEAR 12 3).
 
-===== Vocabulario =====
+## Vocabulario
 
 El Vocabulario es una lista de las palabras que Superglús  puede reconocer si el jugador las teclea durante el juego. Por lo tanto, cualquier palabra que no esté en esta tabla no tendrá ningún efecto.
 
@@ -289,7 +289,7 @@ Hay que notar que esto de "menor de 14 es palabra-movimiento" se aplica tanto a 
 
 Puesto que todos nuestros objetos son manejables, les daremos un valor mayor de 49.
 
-<file>
+```
 ANTORCHA
 50
 BOLSA
@@ -304,24 +304,24 @@ PIEDRA
 55
 ANORAK
 56
-</file>
+```
 
 Accede a la solapa Vocabulario o a la sección VOC y escribe, detrás de donde pone ANTORCHA 50 noun:
 
-<code>
+```
 BOLSA        51       noun
 BOCADILLO    52       noun
 MANZANA      53       noun
 BILLETE      54       noun
 PIEDRA       55       noun
 ANORAK       56       noun
-</code>
+```
 
 Todos los números desde el 2 al 254, están disponibles para cualquier tipo de palabra y no hay limitación en el uso de sinónimos.
 
 Si tratas de insertar una palabra que ya está presente, Superglús te lo avisará. Ten en cuenta que Superglús solo tomará las primeras 10 letras cuando te refieras a una palabra e ignorará el resto.
 
-===== Flags/Banderas =====
+## Flags/Banderas 
 
 Los flags o banderas son las variables del parser, claro que probablemente no sepáis que es una variable. 
 
@@ -329,15 +329,15 @@ Pues bien una variable es una especie de caja que contiene un papel con un núme
 
 Nosotros podemos comprobar el numero escrito en el papel, cambiar el papel por otro con otro número, sacar el papel y meter otro cuyo resultado sea multiplicar, sumar, etc. el numero que había dentro con otro, o con el papel de otra caja/flag, etc.
 
-Hay 256 flags, numerados del 0 al 255, siendo algunos de ellos de uso interno de Superglús (ver [[varios:Tabla de Flags del Sistema]]). 
+Hay 256 flags, numerados del 0 al 255, siendo algunos de ellos de uso interno de Superglús (ver [[Tabla de Flags del Sistema]]). 
 
 Normalmente los flags se utilizan para llevar el control de cosas que ocurren, para contar cosas, etc. Por ejemplo, pongamos que para cruzar un río antes debe salir el sol porque de otro modo el ‘barquero’ no quiere cruzarnos, pues bien, podríamos usar el flag nº 100 para saber en todo momento si hay sol o no, guardando por ejemplo un 1 en el flag 100 si hay sol y un 0 si no lo hay, de modo que podamos comprobar en todo momento si hay sol o no mirando lo que hay en dicho flag.
 
-===== Diagnóstico (Debug) =====
+## Diagnóstico (Debug) 
 
 Superglús incluye una orden llamada DEBUG, que sirve para que podamos comprobar y cambiar manualmente los valores de los flags mientras jugamos.
 
-Mas información en [[varios:El Debugger]].
+Mas información en [[El Debugger]].
 
 Ahora si que seremos capaces de manipular los objetos en el juego. De momento la bolsa estará en la parada del autobús. Con nosotros llevaremos el bocadillo, la manzana, una antorcha apagada, y el anorak puesto.
 
@@ -370,7 +370,7 @@ Este es un problema muy frecuente, y ocurre porque le hemos dicho ha Superglús 
 
 Así que volvemos a la definición de vocabulario y añadiremos como nombres
 
-<code>
+```
 puerta 57 noun
 reja 58 noun
 hierba 59 noun
@@ -380,7 +380,7 @@ estanque 62 noun
 arbol 63 noun
 rama 63 noun
 hoja 63 noun
-</code>
+```
 
 Es importante que Árbol, Rama y Hoja reciban el mismo número, porque no intentamos que sean manipulables, sino que solamente las entienda el PARSER. Si fueran manipulables, tendríamos que darles números diferentes. Esto es una consideración importante de diseño. Ahora puede ser el momento de hacer otro test del juego para ver que la orden "coger puerta" produzca una respuesta correcta. De momento hemos creado las localidades, las hemos conectado entre sí, hemos creado y descrito los objetos, les hemos asignado una palabra desde el vocabulario, un punto de comienzo en le juego, un peso relativo, si eran prendas, y si eran contenedores. El próximo capítulo tratará de como se crean algunos problemas y otros personajes para hacer que el juego sea más interesante.
 
