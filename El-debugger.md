@@ -34,4 +34,4 @@ Asignado valor.
 
 Flag 100 = 20```
 
-Modificar algunos de los Flags del sistema puede ser interesante en determinados casos, no os vendrá mal entenderlos.
+Modificar algunos de los [[flags del sistema]] puede ser interesante en determinados casos, no os vendrá mal entenderlos.
