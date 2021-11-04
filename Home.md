@@ -41,7 +41,6 @@ Si ya sabes usar Superglús, aquí hay información de uso habitual. En caso con
 Se recomienda la lectura de la documentación en este orden:
 
   - [[Introducción]]
-  - [[Editor]]
   - [[Guía técnica]]
   - [[Generador de Puzzles]]
   - [[Gráficos y sonido]]
