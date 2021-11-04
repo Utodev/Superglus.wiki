@@ -1,7 +1,7 @@
 
 
 
-**Nota**: _aunque Superglús es un sistema totalmente funcional y el autor (@uto_dev) facilita soporte en twitter o Telegram, el desarrollo de Superglús está prácticamente detenido desde aproximadamente 2009. Esto es debido a la aparición de ngPAWS, del mismo autor, que es una variación de Superglús que genera aventuras en formato web que por tanto no requieren más intérprete que un navegador. 
+**Nota**: _aunque Superglús es un sistema totalmente funcional y el autor facilita soporte en twitter(@uto_dev)  o Telegram(@csgUt), el desarrollo de Superglús está prácticamente detenido desde aproximadamente 2009. Esto es debido a la aparición de ngPAWS, del mismo autor, que es una variación de Superglús que genera aventuras en formato web que por tanto no requieren más intérprete que un navegador. 
 
 La evolución de Superglús es por tanto ngPAWS, y no se plantea añadir en Superglús algunas de las mejoras que tiene ngPAWS, puesto que es un producto anterior.
 
