@@ -31,8 +31,3 @@ No obstante, aquí esta el enlace al paquete de documentación antigua de Superg
 
 
 
-
-
-## Reliquias olvidadas
-
-  * [[http://www.ngpaws.com/superglus/ficheros/old/extended_start.zip|Una librería de inicio alternativa]] generada por Jon para la primera versión beta de Superglús. Hoy en día está probablemente superada por la propia librería base de Superglús, pero se mantiene aquí por si alguien quiere investigar.
