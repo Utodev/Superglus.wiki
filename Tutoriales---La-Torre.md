@@ -1,11 +1,11 @@
 
 Este tutorial fue originalmente creado para el parser NMP, y editado en un fanzine, por lo que fue creado en varios capítulos. Dichos capitulos se mantienen en esta documentación.
 
-**//Nota: Esta serie de artículos se realizaron para el parser NMP y han sido adaptados a Superglús. Dado que la serie original quedó incompleta este tutorial tampoco finaliza. No obstante esperamos que lo visto hasta aquí os sirva de ayuda para entender Superglús y que vosotros mismos podáis finalizar esta aventura.
-//**
+* Nota: Esta serie de artículos se realizaron para el parser NMP y han sido adaptados a Superglús. Dado que la serie original quedó incompleta este tutorial tampoco finaliza. No obstante esperamos que lo visto hasta aquí os sirva de ayuda para entender Superglús y que vosotros mismos podáis finalizar esta aventura.
 
-**//Nota 2: En 2015, el usuario El Testigo realizó la aventura completando la parte que faltaba en la misma. Podéis descargarla en [[http://www.caad.es/fichas/la-torre-tutorial-para-superglus-y-ngpaws.html|este enlace]] . Es muy recomendable porque incluye el código fuente con muchos comentarios. Si al seguir el tutorial os perdéis en algo os puede ser de mucha ayuda
-//**
+
+* Nota 2: En 2015, el usuario El Testigo realizó la aventura completando la parte que faltaba en la misma. Podéis descargarla en [[http://www.caad.es/fichas/la-torre-tutorial-para-superglus-y-ngpaws.html|este enlace]] . Es muy recomendable porque incluye el código fuente con muchos comentarios. Si al seguir el tutorial os perdéis en algo os puede ser de mucha ayuda
+
 
 
 ## Capítulo 1
