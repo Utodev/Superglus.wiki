@@ -27,7 +27,7 @@ Los flags de auto-decremento (2 a 10) están libres para uso, pero se debe estar
 |033| Guarda el verbo de la [[SL]] actual|
 |034| Guarda el primer nombre de la [[SL]] actual|
 |035| Guarda el adjetivo de la [[SL]] actual|
-|036| Guarda el adverbio de la [[varios:SL]] actual|
+|036| Guarda el adverbio de la [[SL]] actual|
 |037| Guarda el numero máximo de objetos que el jugador puede llevar (inicialmente 4). Se cambia con la acción [[ABILITY]].|
 |038| Guarda la localidad actual del jugador|
 |039| Reservado
@@ -57,8 +57,8 @@ Los flags de auto-decremento (2 a 10) están libres para uso, pero se debe estar
 
 * Los flags 16 a 28, 39, 41, 58 y 59 están reservados. Todos los flags reservados lo están porque 
 
-  **  Fueron útiles en PAW y no tienen sentido en Superglús, se pide que no se usen por compatibilidad.
-  **  Se prevé que ampliaciones de Superglús pudieran usarlos.
+  a)  Fueron útiles en PAW y no tienen sentido en Superglús, se pide que no se usen por compatibilidad.
+  b)   Se prevé que ampliaciones de Superglús pudieran usarlos.
 
 * En caso de extrema necesidad, al no disponer de más flags sin usar (cosa difícil, pero bueno) se recomienda se utilicen los flags 16 a 29 comenzando por el 29 en orden descendente. Si aun se necesitan más, usar el 58 y 59. No obstante en esos casos, se recomienda mirar la documentacion de los condactos [[BSET]], [[BCLEAR]],[[BNEG]], [[BZERO]] y [[BNOTZERO]], dado que permite utilizar un [[flag]] para hasta 32 funciones si estas son del tipo si/no.
 
