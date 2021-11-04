@@ -63,7 +63,7 @@ Sea cual sea la forma elegida, debe de estar de acuerdo con los  [[Mensajes del 
 
 Para claridad y ver mejor los posibles movimientos haremos el mapa siguiente:
 
-![Mapa ticket](https://www.ngpaws.com/superglus/wikires/mapaticket.jpg)
+![Mapa ticket](https://www.ngpaws.com/superglus/wikires/mapaticket.png)
 
 ## Empezando a teclear 
 
