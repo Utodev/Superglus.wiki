@@ -1,3 +1,3 @@
-### ATGT[[locno]]
+### ATGT [[locno]]
 
 Se cumple si el jugador está en la localidad cuyo número es mayor que el indicado.
