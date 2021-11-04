@@ -536,9 +536,9 @@ Por ejemplo, usa 254 (LLEVADAS) como el parámetro en la acción [[DROP]] y tamb
 
 Sería interesante que en este momento hagas una prueba de la aventura, y trates todos los comandos de "dejar todo", "coger todo", etc. para que el mecanismo se te haga más claro.
 
-===== Personajes =====
+## Personajes 
 
-__El pajarito__
+### El pajarito
 
 El juego de práctica que hemos hecho es bastante fácil de resolver. Así que le vamos a añadir un poco de complejidad creando dos caracteres que vayan vagando por nuestro pequeño mundo. Estos caracteres son llamados PSI, o Caracteres Pseudo Inteligentes, porque es obvio que aunque no pueden pensar, debe de parecerle al jugador como si lo hiciesen.
 
@@ -560,7 +560,7 @@ Supondremos que el pájaro es 22 y el perro es 21, perro=21, pájaro=22,
 
 Ahora debemos seleccionar la tabla de Procesos y prepararnos para otras de las virguerías de Superglús. 
 
-__Sub-procesos__
+### Sub-procesos
 
 En una aventura de verdad que contenga varios PSI y un montón de acciones, las tablas de procesos 1 y 2 pronto acabarán llenas, y se hace cada vez más difícil trabajar de esta forma. Entonces viene el momento de dejar que las otras tablas de Procesos comiencen a actuar. Estas pueden ser llamadas desde las tablas de Procesos 1 y 2 o de la tabla de Respuestas, y usadas como una extensión de la tabla desde la cual fueron llamadas.
 
@@ -580,12 +580,12 @@ Como solamente hay unas pocas entradas en la tabla, usaremos el mismo par de pal
 El flag 111, será una bandera de "trabajo" (auxiliar), porque contiene un valor que se usa solamente como comparación.
 El flag 112 llevará el número de la localidad actual del pájaro.
 
-Para ello, al principio de la tabla de respuestas vamos a poner un [[glosario:define]] de [[varios:txtpaws]]:
+Para ello, al principio de la tabla de respuestas vamos a poner un [[define]] de [[txtpaws]]:
 
-<code>
+```
 ##define flg fAux 111
 ##define flg fLocPajaro 112
-</code>
+```
 
 La bandera 5 es una bandera especial, porque si tiene un valor diferente de 0, disminuirá 1 cada vez que Superglús ejecute una acción, es decir, cada vez que Superglús revise la tabla de Procesos 2. Es lo que se llama una bandera auto-decreciente.
 
@@ -601,7 +601,7 @@ Entonces, si el billete está en la misma localidad que la del pájaro, será de
 
 Tienes que darte cuenta de que el pájaro sigue con sus ciclos de movimientos aunque el jugador no lo vea. De hecho, en el mundo de Superglús un árbol se cae aunque no haya nadie para verlo. Así de real es.
 
-<code>
+```
 _ PAJARO
  COPYOF 4 fAux
  SAME fAux fLocPajaro ;y mira si está en la misma localidad que el pájaro
@@ -609,19 +609,19 @@ _ PAJARO
  DESTROY oBillete ;El pájaro coge el billete
  SAME fLocPajaro 38 ;¿Está el pájaro en la misma localidad que el jugador?
  WRITELN "El pajarito se lleva velozmente el billete" ; Díselo al jugador
-</code>
+```
 
 Fíjate, no hay acción DONE porque queremos que Superglús haga cada entrada, una detrás de otra, siempre que se cumplan los requisitos de las condiciones de ellas. La tabla anterior te muestra como se pueden mezclar condiciones y acciones para crear nuevas condiciones.
 
-[[condactos:acciones:combinadas_de_objetos_y_flags:COPYOF]]: Es una acción que debe ser seguida por el número de un objeto y una bandera (flag). Lo que hace es que copia la localidad actual del objeto que se especifique, en la bandera especifica. La usamos en esta situación para ver si el billete está en la misma localidad que el pájaro.
+[[COPYOF]]: Es una acción que debe ser seguida por el número de un objeto y una bandera (flag). Lo que hace es que copia la localidad actual del objeto que se especifique, en la bandera especifica. La usamos en esta situación para ver si el billete está en la misma localidad que el pájaro.
 
-[[condactos:condiciones:valor_de_flags:SAME]]: Es una condición que compara el contenido de dos banderas, y que es favorable o positiva si ambas son del mismo valor.
+[[SAME]]: Es una condición que compara el contenido de dos banderas, y que es favorable o positiva si ambas son del mismo valor.
 
-[[condactos:acciones:objetos:DESTROY]]: Es una acción que pone un objeto especificado en la localidad 252 (localidad no creada).
+[[DESTROY]]: Es una acción que pone un objeto especificado en la localidad 252 (localidad no creada).
 
 Ahora vamos a crear dos posibles movimientos para el pájaro. Si el pájaro está en el pabellón de música y el flag 5 ha llegado a 0, entonces hay que mover el pájaro, igualar el flag 5 a tres otra vez y decirle al jugador que el pájaro se ha ido, si está en la misma localidad. Y lo mismo si el pájaro está en la rama.
 
-<code>
+```
 _ PAJARO
  EQ fLocPajaro 8 ;¿Está el pájaro en la rama?
  ZERO 5 ;¿Es tiempo de volar?
@@ -637,15 +637,15 @@ _ PAJARO
  LET 5 3 ;Tres frases antes de moverse
  AT 5 ;¿Está el jugador también aquí?
  WRITELN "El pajarito se va" ; Dile que el pájaro ha volado
-</code>
+```
 
-[[condactos:condiciones:valor_de_flags:EQ]]: Es una condición que debe ser seguida por un número de bandera y otro valor, y que será positiva si la bandera contiene ese valor. En este caso (EQ 12 8) está comprobando si el pájaro está en una localidad especificada.
+[[EQ]]: Es una condición que debe ser seguida por un número de bandera y otro valor, y que será positiva si la bandera contiene ese valor. En este caso (EQ 12 8) está comprobando si el pájaro está en una localidad especificada.
 
-[[condactos:acciones:flags:LET]]: Es una acción que también es seguida por una bandera y un valor. Y pone ese valor en la bandera.
+[[LET]]: Es una acción que también es seguida por una bandera y un valor. Y pone ese valor en la bandera.
 
 Ya hemos tenido en cuenta el vuelo del pájaro. Ahora vamos a poner sus llegadas, y si llega a una localidad donde está el jugador, hay que decírselo.
 
-<code>
+```
 _ PAJARO
  EQ 5 3 ;¿Acaba de volar el pájaro
  SAME fLocPajaro 38; ¿Está en la localidad del jugador?
@@ -657,20 +657,22 @@ _ PAJARO
  SAME fLocPajaro 38 ; ¿Está en la localidad del jugador?
  AT 8 ;¿o en la rama?
  WRITELN "Un pequeño pajarito se posa en la hierba" 
+```
 
 Ahora, si el pájaro tiene el billete en su pico debemos decírselo al jugador.
+```
 _ PAJARO
  EQ 5 3
  SAME fLocPajaro 38
  ISAT oBillete 252 ;¿El billete no ha sido creado?
  WRITELN "El pajarito tiene un billete en su pico" ;Tiene el billete en su pico
-
-[[condactos:flags:localidad_de_objeto:ISAT]]: Es una condición seguida de un objeto y el número de una localidad y es positiva si el objeto está en la localidad especificada.
+```
+[[ISAT]]: Es una condición seguida de un objeto y el número de una localidad y es positiva si el objeto está en la localidad especificada.
 
 Finalmente, si el bocadillo está en la misma localidad que el pájaro, el pájaro dejará el billete para cogerlo. Esta entrada no tiene nada que ver con la bandera 5, así que será buscada cada vez que Superglús vaya al Proceso 2. 
 Por lo tanto, si el jugador deja caer el bocadillo después de que el pájaro haya llegado, la secuencia correcta aun se llevará a cabo.
 
-<code>
+```
 _ PAJARO
  COPYOF 2 fAux ;emparedado
  SAME fAux fLocPajaro ;¿En la misma localidad que el pájaro?
@@ -678,16 +680,16 @@ _ PAJARO
  COPYFO fLocPajaro 4 ;Empieza a caer el billete
  SAME fLocPajaro 38 ;¿Está el jugador también por allí?
  WRITELN "El pajarito deja caer el billete para coger el emparedado "
-</code>
+```
 
-[[condactos:acciones:combinadas_de_objetos_y_flags:COPYFO]]: Es una acción que copia el contenido de una bandera específica a la localidad actual del objeto específico. También hay acciones [[condactos:acciones:flags:COPYFF]] y [[condactos:acciones:objetos:COPYOO]] que son fáciles de comprender.
+[[COPYFO]]: Es una acción que copia el contenido de una bandera específica a la localidad actual del objeto específico. También hay acciones [[COPYFF]] y [[COPYOO]] que son fáciles de comprender.
 
 Así completamos las rutinas de control del pajarito. Pero necesitamos una entrada en el Proceso 2 para llamar a todas esas rutinas cada ciclo, así que busquemos en la tabla 2 y pongamos la entrada que llama a todo el subproceso, es decir, la entrada "madre". 
 
-<code>
+```
 _ PAJARO
  PROCESS 3 
-</code>
+```
 
 lo que hará que Superglús ejecute nuestros controles de pájaro cada vez que pase por ahí.
 
@@ -695,7 +697,7 @@ Ahora debemos asegurarnos de que el pájaro empieza en la localidad correcta y q
 
 Así que seleccionamos el Proceso 1 (que ya sabemos que se llama después de cada descripción de localidad) y vamos a corregir la entrada existente con _ _ poniéndole un [LET fLocPajaro 8], lo cual hará que el &pájaro esté en la rama al principio del juego. La entrada modificada debe de ser: 
 
-<code>
+```
 _ _
  AT 0
  ANYKEY
@@ -703,40 +705,40 @@ _ _
  LET fLocPajaro 8 ;El pájaro está en la rama (localidad 8)
  GOTO 2
  DESC
-</code>
+```
 
 
 Y también hay que poner la siguiente entrada en la tabla de Procesos, para que le diga al jugador que hay un pajarito, y que tiene el billete.
 
-<code>
+```
 _ PAJARO
  SAME fLocPajaro 38
  WRITE "Un pajarito anda rondando por aquí"
  ISAT oBillete 252
  WRITE "El pajarito tiene un billete en su pico"
-</code>
+```
 
 Por último seleccionaremos la tabla de Respuestas e insertaremos la entrada:
 
-<code>
+```
 COGER BILLETE
  SAME fLocPajaro 38 ;¿Está el pájaro en la misma localidad?
  ISAT oBillete 252 ;¿Con el billete en el pico?
  CLEAR 5 ;Esto lo fuerza a volar
  NOTDONE ;"No puedo hacer eso"
-</code>
+```
 
 Esta entrada se disparará antes de la entrada COGER _ y previene la respuesta "No hay uno de esos aquí" si el pájaro está presente con el billete.
 
-[[condactos:acciones:flags:CLEAR]]: Es una acción que va seguida por un número de bandera, y que pone esa bandera a 0. En este caso hará, que el pájaro salga pitando, simulando su miedo a una gran mano que desciende sobre él para coger su preciada posesión.
+[[CLEAR]]: Es una acción que va seguida por un número de bandera, y que pone esa bandera a 0. En este caso hará, que el pájaro salga pitando, simulando su miedo a una gran mano que desciende sobre él para coger su preciada posesión.
 
-[[condactos:especiales:NOTDONE]]: Es una acción similar a DONE, pero que engaña a Superglús pensando que no has hecho nada y por lo tanto hace imprimir el mensaje "No puedo hacer eso".
+[[NOTDONE]]: Es una acción similar a DONE, pero que engaña a Superglús pensando que no has hecho nada y por lo tanto hace imprimir el mensaje "No puedo hacer eso".
 
 Y ahora, vamos al momento de la verdad. Hay que probar el juego para ver si el pájaro vuela del pabellón de música a la rama. Juega un rato para ver si el pájaro continúa con su existencia vagabunda. Después trata de dejar caer el bocadillo en la misma localidad. Date cuenta de que si no coges el billete antes de que el pájaro se pire, el pájaro lo cogerá otra vez.
 
 Y menos mal que acabamos con el bendito pájaro. Es complicado, pero te enseñará un montón sobre Superglús.
 
-__El perro__
+### El perro
 
 Este perro lo ponemos para complicar el juego un poco más. Simplemente seguirá al jugador donde quiera que vaya y espantará al pajarito. Como no se espera que el perro se suba al árbol, debemos impedir que el jugador pueda tentar al pájaro con el emparedado desde la rama. Para hacer eso disponemos que cualquier objeto que se suelte desde la rama del árbol caiga hasta el suelo. El jugador se puede desembarazar del maldito perro poniéndole la cadena y amarrándola al banco. Además, el jugador puede "hablar" al perro, lo cual le dará otro medio para desembarazarse de él, diciéndole que se SIENTE o que se QUEDE.
 
@@ -758,7 +760,8 @@ Además, añadiremos el uso de los siguientes flags:
   * La bandera 114 contendrá varios valores:
 
 
-^Valor^Significado^
+|Valor|Significado|
+|---|---|
 |0|si el perro está libre para andar por ahí|
 |1|si el perro tiene la correa alrededor del cuello|
 |2|si el perro está atado al banco|
@@ -766,30 +769,32 @@ Además, añadiremos el uso de los siguientes flags:
 
 Añadimos los defines:
 
-<code>
+```
 ##define flg fLocPerro 113
 ##define flg fStatusPerro 114
-</code>
+```
 
 Lo primero creamos una tabla de procesos, la 4.
 
+```
 _ PERRO
  NOTSAME fLocPerro  38; ¿No está el perro donde está el jugador?
  LT fStatusPerror 2 ;¿Todavía se puede mover?
  NOTAT 8 ;¿El jugador no está arriba del árbol?
  COPYFF 38 fLocPerro ;Mueve el perro a la localidad del jugador
  WRITE "El perro me sigue moviendo la cola"
+```
 
 Suponemos que eres capaz de entender qué es NOTSAME, NOTAT y COPYFF, en caso negativo, en la guía técnica te explicaremos para qué sirve cada una.
 
-[[condactos:condiciones:valor_de_flag:LT]]: Es una condición que es positiva o favorable si la bandera especificada contiene un valor MENOR QUE el valor especificado. En este caso [LT fStatusPerro 2] solamente será positivo o acertado si la bandera 114 tiene un valor menos de 2.
+[[LT]]: Es una condición que es positiva o favorable si la bandera especificada contiene un valor MENOR QUE el valor especificado. En este caso [LT fStatusPerro 2] solamente será positivo o acertado si la bandera 114 tiene un valor menos de 2.
 
 Ahora vamos a la tabla de Procesos 2:
 
-<code>
+```
 _ PERRO
   PROCESS 4 
-</code>
+```
 
 es decir, que estás usando la tabla de Procesos 2 para enviar a Superglús a la tabla de Procesos 4.
 
@@ -797,7 +802,7 @@ La entrada "_ Perro", debe estar antes de la entrada del pajarito. Es para asegu
 
 Similarmente a como hicimos con el pájaro, se requieren entradas en la tabla de Procesos 1, para informarle al jugador de que el perro anda por ahí rondando:
 
-<code>
+```
 _ PERRO
  SAME fLocPerro 38 ;¿El perro está en la misma localidad?
  WRITE "El perro está aquí"
@@ -813,7 +818,7 @@ _ PERRO
  SAME fLocPerro 38
  GT fStatusPerro 2 ;255 es mayor que 2, así que
  WRITE "El perro se sienta tranquilo"
-
+```
 
 Ya que estamos en la tabla de Procesos 1, modifiquemos la entrada _ _ para que también tenga [LET fLocPerro 2] (antes del GOTO), esto hace que el perro empiece en la parada del autobús.
 
@@ -821,15 +826,14 @@ Ahora, para que el perro asuste al pajarito, necesitamos una entrada extra en la
 
 Por lo tanto, necesitamos insertar otra entrada antes de la sexta.
 
-
-<code>
+```
 _ PAJARO
  SAME fLocPajaro fLocPerro ;El pájaro y el perro están en la misma localidad
  LET fLocPajaro 8 ;Sólo en el pabellón de música
  LET 5 3 ;Muévelo a la rama, espera 3 frases
  AT 5 ;¿Está el jugador en el pabellón de música?
  WRITE "El pajarito ve al perro y sale pitando"
-</code>
+```
 
 El último cambio en la tabla de Procesos es insertar un sub-proceso que luego llamaremos desde la tabla de Respuestas para que se haga cargo de hablar al perro. El mecanismo es muy simple. Si el jugador incluye una frase "(" ")" en su sentencia de INPUT, entonces el parser guardará memoria del lugar donde esté y seguirá descifrando la frase entre comillas.
 
@@ -837,12 +841,11 @@ Hay una acción llamada PARSE que instruye a Superglús para que decodifique la 
 
 Entonces comencemos una nueva tabla de Proceso (que debe ser la 5) e insertemos las siguientes entradas:
 
-<code>
+```
 _ _
  PARSE ;Convierte una cadena a SL
  WRITE "El perro me mira con amor"
  DONE
-</code>
 
 SIENTATE _
  ZERO fStatusPerro ;¿El perro no está amarrado?
@@ -861,17 +864,16 @@ _ AQUI
  CLEAR 114
  WRITE "El perro me sigue moviendo la cola"
  DONE
-
 _ _
  WRITE "El perro me mira con amor" ;Cualquier otra cosa
 
-</code>
+```
 
 La última entrada se usa para obviar el vocabulario tan limitado que entiende el perro, haciéndole que para cualquier otra frase mueva la cola, por eso se pone la última con _ _.
 
 Recordad que Superglús va buscando en toda la tabla de Procesos, y si no encuentra una igual a la que busca caerá en esta última entrada de "_ _".
 
-[[codnactos:acciones:control_del_parser:PARSE]]: PARSE le permite a SUPERGLÚS continuar buscando condactos si no se encuentra una Sentencia válida. Hay que tener cuidado aquí, puesto que la actual Sentencia Lógica puede estar un poco enrevesada (el parser intentará sacar algún significado de todos modos) así que normalmente se debe insertar algún mensaje como "Parece no entender" o algo similar, y después un DONE para volver a la acción anterior.
+[[PARSE]]: PARSE le permite a SUPERGLÚS continuar buscando condactos si no se encuentra una Sentencia válida. Hay que tener cuidado aquí, puesto que la actual Sentencia Lógica puede estar un poco enrevesada (el parser intentará sacar algún significado de todos modos) así que normalmente se debe insertar algún mensaje como "Parece no entender" o algo similar, y después un DONE para volver a la acción anterior.
 
 Si se forma una Sentencia válida SUPERGLÚS empezará a buscar las siguientes entradas por una similar, como hacía en la tabla de Respuestas. PARSE debe ser solamente usada en un subproceso que sea llamado desde la tabla de Respuestas, puesto que no tiene ningún significado en otra tabla. Date cuenta de como las entradas VEN y AQUI se hacen cargo de una cantidad de frases que el jugador puede usar después de que el perro esté sentado, porque ambas tienen, una delante y otra detrás, la palabra comodín, o sea, la raya.
 
@@ -881,7 +883,7 @@ Selecciona la tabla de Respuestas, para insertar algunas entradas extras que con
 
 La entrada es:
 
-<code>
+```
 PONER _
  AT 8;Que el jugador esté en la rama
  WHATO ;Ya hablaremos de ello
@@ -891,20 +893,20 @@ PONER _
  WRITE "El _ cae al suelo al pie del árbol"
  PUTO 7 ;La pone ahí
  DONE
-</code>
+```
 
 
 Esto es un ejemplo de cómo se crea una acción automática, viene a ser lo mismo que un AUTOG, etc.
 
-[[condactos:acciones:combinadas_de_objetos_y_flags:WHATO]]: Es una acción que mira el primer nombre de la Sentencia Lógica actual en la tabla Objeto-Palabra, y la convierte en el número de un objeto. Este número se pone entonces en la bandera 51. La bandera 51 siempre contiene el número del último objeto que se ha usado, o el último del que Superglús tiene una referencia, y siempre que no esté a cero, las banderas asociadas (números 54 y 57) también se activan.
+[[WHATO]]: Es una acción que mira el primer nombre de la Sentencia Lógica actual en la tabla Objeto-Palabra, y la convierte en el número de un objeto. Este número se pone entonces en la bandera 51. La bandera 51 siempre contiene el número del último objeto que se ha usado, o el último del que Superglús tiene una referencia, y siempre que no esté a cero, las banderas asociadas (números 54 y 57) también se activan.
 
 La bandera 54 lleva la localización actual del objeto. Es conveniente que mires el manual técnico para las banderas 51, 54 y 57.
 
-[[condactos:acciones:objetos:PUTO]]: Es una acción que cambia de localidad al objeto últimamente tratado, hacia la localidad que se especifique. O sea, es una acción que cambia el objeto de que se trate hacia la nueva localidad especificada. El Mensaje 15 contiene una raya. Siempre que Superglús encuentra una raya en el texto (sea mensaje o sea localidad) la reemplaza con el objeto actual. Es decir, el mensaje se cambia para tener en cuenta el último objeto que se esté usando.
+[[PUTO]]: Es una acción que cambia de localidad al objeto últimamente tratado, hacia la localidad que se especifique. O sea, es una acción que cambia el objeto de que se trate hacia la nueva localidad especificada. El Mensaje 15 contiene una raya. Siempre que Superglús encuentra una raya en el texto (sea mensaje o sea localidad) la reemplaza con el objeto actual. Es decir, el mensaje se cambia para tener en cuenta el último objeto que se esté usando.
 
 Ahora una entrada relativamente simple para que se haga cargo de: PONER LA CORREA AL PERRO.
 
-<code>
+```
 PONER CORREA
  PREP AL ;Para estar seguros de que el jugador teclea eso
  NOUN2 PERRO
@@ -914,26 +916,26 @@ PONER CORREA
  DESTROY oCorrea ;por lo tanto, el jugador no la puede tener
  WRITE "Confiadamente, el perro me deja ponerle la correa alrededor del cuello"
  DONE
-</code>
+```
 
 En las entradas que siguen, introduciremos un nuevo concepto, Se trata de la modificación de la Sentencia Lógica actual. Nosotros queremos que el juego entienda ambos, ATAR EL PERRO AL BANCO y ATAR LA CORREA AL BANCO puesto que son la misma cosa. Pero tenemos que correa y perro tienen diferente valor como palabras, así que la entrada ATAR PERRO irá primero en la tabla (puesto que su valor es más bajo que la correa). Por lo tanto, hay que convertir el Nombre en CORREA (55) y permitir que SUPERGLÚS lleve a cabo una entrada que equivalga a ATAR CORREA: Un sistema similar hay que utilizar para DESATAR.
 
 Esto es bastante importante, y lo utilizarás en tus juegos con bastante frecuencia. Antes de poner las entradas necesarias vamos a profundizar en el uso de //defines//:
 
-Hemos visto que podemos poner defines de objetos, flags, incluso de localidades (aunque no lo estamos usando). Subid un poco para arriba y mirad el codigo ya escrito. ¿Qué es más facil, ver los objetos en el codigo o las localidades? ¿Creéis que dentro de unos meses os acordaríais de que el arbol es la localidad 8 u os tendríais que ir a mirar a la lista de localidades?
+Hemos visto que podemos poner defines de objetos, flags, incluso de localidades (aunque no lo estamos usando). Subid un poco para arriba y mirad el código ya escrito. ¿Qué es más fácil, ver los objetos en el código o las localidades? ¿Creéis que dentro de unos meses os acordaríais de que el arbol es la localidad 8 u os tendríais que ir a mirar a la lista de localidades?
 
-Por esto es tan bueno usar identificadores para todo, permite ver el código más facilmente y recordar de una manera sencilla.
+Por esto es tan bueno usar identificadores para todo, permite ver el código más fácilmente y recordar de una manera sencilla.
 
 Vamos a añadir otro define:
 
-<code>
+```
 ##define flg LocJugador 38
-</code>
+```
 
 Sí, hemos hecho que el flag 38, que es un flag del sistema, sea referenciado por un identificador, y empezaremos a usarlo a partir de ahora:
  
 
-<code>
+```
 ATAR PERRO
  LET 34 55 ;La bandera 34 es el Nombre de la SL
 
@@ -964,16 +966,16 @@ DESATAR CORREA
 
 DESATAR _
  NOTDONE ;Es para asegurarse de que no pueda desatar otra
-</code>
+```
 
 
-[[condactos:acciones:objetos:CREATE]]: Es una acción que debe ser seguida por un número de objeto (o [[glosario:identificador]]. Ello causa que el objeto aparezca en la posición donde está el jugador.
+[[CREATE]]: Es una acción que debe ser seguida por un número de objeto (o [[glosario:identificador]]. Ello causa que el objeto aparezca en la posición donde está el jugador.
 
-[[condactos:acciones:objetos:GET]]: Es una acción que si está seguida por un número de objeto, intenta coger el objeto especificado.
+[[GET]]: Es una acción que si está seguida por un número de objeto, intenta coger el objeto especificado.
 
 Usamos estas acciones en vez de poner el objeto simplemente en 254, porque puede haber problemas debido al peso o al demasiado número de objetos que se lleven, y entonces estos problemas deben de producir información. Finalmente pondremos las entradas que permitan hablar al perro. Hemos también incluido algunas entradas necesarias para que se te permita hablar al pájaro, pero que él te ignore. 
 
-<code>
+```
 DECIR PERRO
  SAME fLocPerro fLocJugador ;Que esté aquí
  PROCESS 5 ;Se le manda a esa tabla para que haga el trabajo
@@ -983,6 +985,7 @@ DECIR PAJARO
  SAME fLocPajaro fLocJugador
  WRITE "El pajarito me ignora"
  DONE
+```
 
 No ponemos nada para la preposición A, esto permite al jugador recortar su orden si así lo quiere. En líneas generales no se debe hacer una comprobación para una Sentencia Lógica extendida, a menos que sea necesario para diferenciar entre dos frases similares.
 
