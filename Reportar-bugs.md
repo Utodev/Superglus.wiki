@@ -1,1 +1,1 @@
-Podéis reportar bugs en Superglús en el apartado Issues de este respositorio en Github.
+Podéis reportar bugs en Superglús en el apartado [Issues](https://github.com/Utodev/Superglus/issues) de este respositorio en Github.
