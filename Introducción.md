@@ -172,7 +172,7 @@ Objeto es cualquier cosa que el jugador puede manipular dentro del juego, por ej
 
 En nuestro juego, que es bastante simple, usaremos los siguientes objetos (no todos ellos tendrán una función en el juego finalizado):
 
-```` 
+```
 Objeto 0 - una antorcha
 Objeto 1 - una bolsa
 Objeto 2 - un emparedado
