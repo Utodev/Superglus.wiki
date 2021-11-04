@@ -4,7 +4,7 @@ Este es un listado de los flags del sistema de Superglús. Algunos pueden ser us
 
 Los flags de auto-decremento (2 a 10) están libres para uso, pero se debe estar seguro de para qué se usan. Otros flags solo deberían ser modificados usando la acción adecuada, o siendo muy cuidadoso con sus contenidos.
 
-^Flag^Utilidad^
+|---Flag|---Utilidad|
 |000| Cuando no es cero indica que el juego está oscuro|
 |001| Guarda la cantidad de objetos que el jugador lleva (no puestos)|
 |002| Decrementado si no vale 0 cuando se describe una localidad|
