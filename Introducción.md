@@ -995,7 +995,7 @@ Para hacer que el perro se siente teclea: DECIR AL PERRO "SIENTATE".
 
 Para hacerle volver: DECIR AL PERRO "VEN AQUI". 
 
-===== Mejoras por tí mismo =====
+## Mejoras por ti mismo 
 
 Hay unos cuantos puntos que convendría arreglar en el juego de demostración para que sirvan como práctica en el uso del sistema.
 
@@ -1005,7 +1005,7 @@ Hay unos cuantos puntos que convendría arreglar en el juego de demostración pa
   * Si el jugador intenta teclear PONER un objeto DENTRO DE LA BOLSA y la bolsa no está presente, tal como lo tenemos de momento lo único que pasará es que dejará caer el objeto, ¿por qué?. Arréglalo. 
   * Nada se ha hecho todavía con la antorcha. Las siguientes entradas te permiten encenderla y apagarla (pero debes tener las palabras encender y apagar en el vocabulario):  
 
-<code>
+```
 ENCIENDE ANTORCHA
  CARRIED oAntorcha
  OZERO oAntorcha  0
@@ -1017,29 +1017,26 @@ APAGA ANTORCHA
  ONOTZERO oAntorcha 0
  OCLEAR oAntorcha  0
  OK
-</code>
+```
 
 
   * Debes mirar todos los condactos que no hemos puesto aquí en la guía técnica, y leer con atención el capítulo sobre claridad y oscuridad. A lo mejor se podría añadir a esta demostración un sótano debajo del pabellón de música. El movimiento debería ser puesto también en la tabla de Respuestas con una entrada del tipo de: (suponiendo que 9 sea la nueva localidad)
 
-<code>
+```
 BAJAR _
  AT 5 ;¿Está el jugador en el pabellón
  SET 0 ;Si la bandera 0=255 entonces es de noche
  GOTO 9 ;Nueva localidad 
  DESC
-</code>
+```
 
   * No debes olvidarte de poner una entrada para SUBIR que limpie la bandera otra vez a 0 
 
   * ¿Qué pasa si el jugador intenta subir al árbol? y ¿cómo sería otra manera de poner esto?. Como clave te diremos que solamente hay una cosa que se puede subir en esa localidad 
-===== Gráficos =====
 
+## Gráficos 
+Podéis consultar del manual de gráficos  para más información: [[Gráficos y Sonido]]
 
-
-Podéis consultar del manual de gráficos  para más inforamción: [[manuales:graficos_y_sonido:Gráficos y Sonido]]
-
-
-===== Notas finales =====
+## Notas finales 
 
 Este manual ha sido realizado partiendo de una trascripción del manual de PAW para Spectrum realizada por Siew en formato HTML, y ha sido adaptada para Superglús. Esto quiere decir que es posible que haya errores y que algo no funcione del todo bien. Presentamos nuestras disculpas por cualquier error que pudiera aparecer.
