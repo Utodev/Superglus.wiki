@@ -63,13 +63,13 @@ Sea cual sea la forma elegida, debe de estar de acuerdo con los  [[Mensajes del 
 
 Para claridad y ver mejor los posibles movimientos haremos el mapa siguiente:
 
-{{:manuales:introduccion:mapaticket.png|}}
+![Mapa ticket](https://www.ngpaws.com/superglus/wikires/`maoaticket.jpg)
 
-===== Empezando a teclear =====
+## Empezando a teclear 
 
-Antes de nada hemos de crear una nueva aventura, para ello vamos al menú Archivo, opción Nuevo, y grabamos nuestro codigo fuente allá donde prefiramos. Lo normal es crear una nueva carpeta para nuestra aventura y así tendremos todo junto y libre de otras cosas.
+Antes de nada hemos de crear una nueva aventura, para ello vamos al menú Archivo, opción Nuevo, y grabamos nuestro código fuente allá donde prefiramos. Lo normal es crear una nueva carpeta para nuestra aventura y así tendremos todo junto y libre de otras cosas.
 
-__Localidades__
+### Localidades
 
 Selecciona la opción Alt-L en el menú principal del editor de Superglús, o bien accede a la sección LTX con tu editor favorito si no usas el editor. Si tu editor es el de linux, accede a la pestaña "localidades".
 
@@ -77,7 +77,7 @@ Substituye el texto  “Estas en una pequeña balsa flotando en mar abierto. El 
 
 Luego añade 
 
-<code>
+```
 /1
 /2
 Estoy en la parada del autobús en una calle de dirección Norte - Sur. Al Oeste queda un parque cuya verja de hierro está abierta
@@ -93,17 +93,17 @@ El sol crea bellos efectos de luz en la superficie del estanque, mecida por una 
 Estoy al lado de un sauce llorón. Al Sur queda el estanque. 
 /8
 Estoy sentado en una rama del sauce, con una visión panorámica del parque. Lejos al Este, más allá de la verja del parque, puedo ver la parada del autobús. 
-</code>
+```
 
 Como podéis ver hemos dejado la localidad 1 sin ningún texto.
 
-__Conexiones__
+### Conexiones
 
 En el apartado CON o en la solapa conexiones en el Editor de Superglús accedemos a un listado similar al de las localidades, pero para dar de alta las conexiones. 
 
 Incluiremos y modificaremos el listado para que sea como esto:
 
-<code>
+```
 /0
 /1 
 /2 
@@ -133,24 +133,24 @@ SE 3
 SUR 6
 /8
 BAJAR 7
-</code>
+``` 
 
 Como veis se trata de una simple lista de conexiones de cada localidad seguidas de la localidad a la que lleva dicha conexión. Es decir, por ejemplo, desde la localidad 5 se puede ir al sur a la 4, y al sureste a la 7.
 
 De momento vamos a poner una conexión falsa desde la localidad 0 para que se pueda acceder a la localidad 2, la localidad inicial. Substituimos el solitario /0 por:
 
-<file>
+```
 /0
 NORTE 2
-</file>
+```
 
 Esto es así porque un juego siempre empezará en la localidad 0, y por tanto debemos hacer algo para sacarlo de ahí. Normalmente la localidad 0 se usa a modo de presentación.
 
-===== Jugando el juego =====
+## Jugando el juego 
 
 Ha llegado el momento de intentar probar nuestro juego. Para ello pulsamos F5 en el editor o compilamos y ejecutamos desde la línea de comandos (como hacer esto está descrito en la guía técnica).
 
-Nota: Es importante haber configurado el editor para que todo funcione correctamente, en el [[manuales:manual del Editor]] tenéis información sobre como configurarle para empezar a funcionar. No obstante normalmente el sistema debería funcionar directamente nada más instalarse.
+Nota: Es importante haber configurado el editor para que todo funcione correctamente, en el [[manual del Editor]] tenéis información sobre como configurarle para empezar a funcionar. No obstante normalmente el sistema debería funcionar directamente nada más instalarse.
 
 Ahora debe de aparecer la pantalla con el título que tecleamos al comienzo. La línea de INPUT se usa para poner las órdenes para que Superglús  las interprete y ejecute tus acciones de acuerdo con la información que le hayas dado cuando escribiste el juego.
 
@@ -165,7 +165,8 @@ Ahora hay que probar a moverse entre las localidades viendo todos los movimiento
 También es tiempo de hablar de algunas órdenes que Superglús  ya tiene dentro y que conoce. Por ejemplo, tecleando M o MIRAR se repite otra vez la descripción de la localidad, lo que es muy útil para el jugador si hay un montón de texto en una descripción que ya ha hecho _scroll_.
 
 Tecleando I o INVEN harás una lista de los objetos que llevas en este momento; por ahora llevarás solamente un objeto desde el comienzo, pero no podrás hacer nada con el.
-===== Objetos =====
+
+## Objetos 
 
 Objeto es cualquier cosa que el jugador puede manipular dentro del juego, por ejemplo: una manzana que puede comer, una llave que se puede usar para abrir una puerta, una espada para pelear, etc.
 
