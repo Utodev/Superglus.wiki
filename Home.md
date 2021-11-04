@@ -59,7 +59,7 @@ Además, en la carpeta de ejemplos de la instalación de Superglús podéis enco
 # Aventuras hechas con Superglús y Códigos fuente 
 
 
-Podéis encontrar aventuras hechas con Superglús en este enlace en wikicaad : [[http://wiki.caad.es/Categor%C3%ADa:Aventuras_Supergl%C3%BAs|Aventuras Superglús]]
+Podéis encontrar aventuras hechas con Superglús en este enlace en wikicaad : [http://wiki.caad.es/Categor%C3%ADa:Aventuras_Supergl%C3%BAs](Aventuras Superglus)
 
 Así mismo, hay varios códigos fuente de aventuras que os pueden servir de ejemplo. En la instalación de Superglús van tres de ellos (Naufrago, McArras Quest y Rudolphine Rur).
 
