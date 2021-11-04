@@ -63,7 +63,7 @@ Sea cual sea la forma elegida, debe de estar de acuerdo con los  [[Mensajes del 
 
 Para claridad y ver mejor los posibles movimientos haremos el mapa siguiente:
 
-![Mapa ticket](https://www.ngpaws.com/superglus/wikires/`maoaticket.jpg)
+![Mapa ticket](https://www.ngpaws.com/superglus/wikires/mapaticket.jpg)
 
 ## Empezando a teclear 
 
@@ -172,7 +172,7 @@ Objeto es cualquier cosa que el jugador puede manipular dentro del juego, por ej
 
 En nuestro juego, que es bastante simple, usaremos los siguientes objetos (no todos ellos tendrán una función en el juego finalizado):
 
-<file>
+```` 
 Objeto 0 - una antorcha
 Objeto 1 - una bolsa
 Objeto 2 - un emparedado
@@ -180,11 +180,11 @@ Objeto 3 - una manzana
 Objeto 4 - un billete de autobús
 Objeto 5 - una piedra
 Objeto 6 - un anorak
-</file> 
+```
 
 Podemos definir estas descripciones e objetos en el apartado OTX o en la solapa ‘Objetos’ en el Editor, sustituyendo lo que ya hay en ella:
 
-<code>
+```
 /0 = oAntorcha
 una antorcha 
 /1 = oBolsa
@@ -199,17 +199,17 @@ un billete de autobús
 una piedra
 /6 = oAnorak
 un anorak
-</code>
+```
 
 Al hacer las entras del estilo
 
-/n = [[glosario:identificador]] lo que estamos es diciendole a Superglús que en el futuro podremos referirnos al objeto tanto por el número "n", como por el identificador. Por convención los identificadores de objetos empiezan por la letra 'o' minúscula.
+/n = [[identificador]] lo que estamos es diciendo a Superglús que en el futuro podremos referirnos al objeto tanto por el número "n", como por el identificador. Por convención los identificadores de objetos empiezan por la letra 'o' minúscula.
 
-Podríamos haber hecho lo mismo con las localidades, poniéndolas un nombre. En este manual vamos a hacerlo solo con los objetos, de manera que vosotros mismos veáis la facilidad añadida de //etiquetar// localidad, objetos, etc. y comprobéis así mismo que la programación queda mucho más legible.
+Podríamos haber hecho lo mismo con las localidades, poniéndolas un nombre. En este manual vamos a hacerlo solo con los objetos, de manera que vosotros mismos veáis la facilidad añadida de etiquetar localidad, objetos, etc. y comprobéis así mismo que la programación queda mucho más legible.
 
 Pasamos a la solapa ‘Objetos 2’ del editor o al apartado OBJ si usamos un editor externo e sustituimos lo que hay por lo siguiente:
 
-<code>
+```
 /0   254        1        ANTORCHA        _    ATTR aLight
 /1   2          3        BOLSA           _    ATTR
 /2   254        1        BOCADILLO       _    ATTR
@@ -217,9 +217,9 @@ Pasamos a la solapa ‘Objetos 2’ del editor o al apartado OBJ si usamos un ed
 /4   8          1        BILLETE         _    ATTR
 /5   3          1        PIEDRA          _    00000000000000000000000000000000 00000000000000000000000000000000
 /6    253       3        ANORAK          _    ATTR aWear
-</code>
+```
 
-Aquí se definen una serie de cosas importantes para los objetos: cada línea comienza por el número de objeto, seguida de la localidad inicial, que debe ser un numero de localidad existente o bien una de las tres [[glosario: localidades especiales]].
+Aquí se definen una serie de cosas importantes para los objetos: cada línea comienza por el número de objeto, seguida de la localidad inicial, que debe ser un numero de localidad existente o bien una de las tres [[localidades especiales]].
 
 Le sigue el peso relativo: un peso relativo es un peso que viene referenciado por una medida que tu decides. Pueden ser kilos, pueden ser libras o pueden ser lo que tu quieras, incluso medidas de peso inventadas. El caso es que hay una manera después de decirle a Superglús cuantas unidades de dicho peso puede llevar el jugador, así que tu decides según el jugador que sea. En este caso hemos considerado una medida inventada, siendo el jugador capaz de llevar 8 unidades de dicha medida (valor por defecto).
 
@@ -231,10 +231,10 @@ Por el momento en Superglús sólo hay 4 atributos estándar, que son ‘da luz�
 
 Los atributos se numeran del 0 al 63 y como veis en la piedra están divididos en dos bloques de 0s y 1s. Cuando hay un 0 significa que ese objeto no posee dicho atributo o cualidad, y cuando hay un 1 significa que sí. Desde la versión 1.1 también pueden definirse los atributos utilizando la palabra ATTR seguida de los valores que están a 1, por ejemplo:
 
-<code>
+```
 ATTR 0 1, que indica que da luz (0) y es  prenda (1)
 ATTR aLight, que indica que da luz (aLight es una constante de txtpaws que vale 0)
-</code>
+```
 
 Este formato se utiliza en todos los objetos menos la piedra, que hemos dejado en el formato antiguo.
 
@@ -242,16 +242,16 @@ Se ha marcado el atributo de dar luz en la antorcha y el de prenda en el anorak.
 
 Bueno, en realidad la antorcha inicialmente esta apagada por lo que no da luz, así que cambiaremos el primer 1 de la definición de atributos de la antorcha por un 0.
 
-<code>
+```
 /0   254        1        ANTORCHA        _         ATTR
-</code>
+```
 
 Así, sin nada detrás del ATTR que le indicará que no tiene ningun atributo, o bien:
 
 
-<code>
+```
 /0   254        1        ANTORCHA        _          00000000000000000000000000000000 00000000000000000000000000000000
-</code>
+```
 
 que es la manera tradicional de definirlos.
 
