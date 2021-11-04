@@ -384,15 +384,15 @@ hoja 63 noun
 
 Es importante que Árbol, Rama y Hoja reciban el mismo número, porque no intentamos que sean manipulables, sino que solamente las entienda el PARSER. Si fueran manipulables, tendríamos que darles números diferentes. Esto es una consideración importante de diseño. Ahora puede ser el momento de hacer otro test del juego para ver que la orden "coger puerta" produzca una respuesta correcta. De momento hemos creado las localidades, las hemos conectado entre sí, hemos creado y descrito los objetos, les hemos asignado una palabra desde el vocabulario, un punto de comienzo en le juego, un peso relativo, si eran prendas, y si eran contenedores. El próximo capítulo tratará de como se crean algunos problemas y otros personajes para hacer que el juego sea más interesante.
 
-===== Procesos y respuestas =====
+## Procesos y respuestas 
 
-__La Tabla de Respuestas__
+### La Tabla de Respuestas
 
 La tabla de Respuestas es una forma especial de tabla de Procesos.
 
 Una tabla de procesos puede verse como un lenguaje de programación secuencial (se ejecuta un comando cada turno). Las órdenes que se llevan a cabo se llaman "Condactos" porque se pueden dividir principalmente en dos grupos: condiciones y acciones.
 
-Antes mencionamos que el [[glosario:parser]] de Superglús divide las sentencias en frases, las cuales son organizadas entonces en lo que conocemos como [[glosario:SL]] (sentencias lógicas).
+Antes mencionamos que el [[parser]] de Superglús divide las sentencias en frases, las cuales son organizadas entonces en lo que conocemos como [[SL]] (sentencias lógicas).
 
 En el caso de direcciones como NORTE (que es una sentencia lógica por si sola), Superglús usa la tabla de conexiones para descubrir hacia donde se ha de mover el jugador.
 
@@ -404,9 +404,9 @@ La parte más importante de una SL es el verbo, que muestra la intención de la 
 
 Si miramos en el editor la tabla de respuestas, o bien el /PRO 0 si no usamos el editor veremos una entrada que pone:
 
-<code>
+```
 I   _   INVEN 
-</code>
+```
 
 Las dos palabras (porque _ es una palabra) indican el verbo y el nombre respectivamente. Como I es un nombre convertible en verbo (como vimos en la sección de Vocabulario) esto significa que si se teclea por si solo, es decir, si es la única palabra que ha tecleado el jugador en la frase, será tomada como un verbo en la SL. La línea (_) indica que el nombre no es importante en esta entrada, significaría como el "no palabra" que vimos en la tabla de objetos y palabras.
 
@@ -414,7 +414,7 @@ Lo que esto significa es, que si el jugador teclea I solo, Superglús lo equipar
 
 Para ejecutar una sentencia, Superglús tiene que ejecutar cada uno de los condactos (órdenes) en una lista que ya tiene. Ahora viendo nuestro ejemplo la palabra I solamente tiene un condacto.
 
-[[condactos:acciones:escritura_en_pantalla:INVEN]]: es una acción (la parte activa de un condacto). Y es la parte activa porque se encarga de hacer una lista de los objetos que el jugador está llevando consigo o lleva puestos encima, en la pantalla. No te preocupes de momento de cómo hacer esto, solo nos interesa saber que lo hace.
+[[INVEN]]: es una acción (la parte activa de un condacto). Y es la parte activa porque se encarga de hacer una lista de los objetos que el jugador está llevando consigo o lleva puestos encima, en la pantalla. No te preocupes de momento de cómo hacer esto, solo nos interesa saber que lo hace.
 
 Cuando tecleaste I (o INVENTARIO si lo has puesto como sinónimo) durante la prueba del juego, fue esta entrada en la tabla de Respuestas la que causó que pasase algo, porque se creó por el PARSER una sentencia lógica de "I _", que entonces Superglús emparejó con la primera entrada en la tabla-respuesta.
 
@@ -422,32 +422,33 @@ INVEN, después de que ha hecho una lista de todos los objetos que lleves, ya le
 
 Este bucle (loop) se muestra en el diagrama 4 en forma de una carta de flujo que se puede seguir desde el cuadrado marcado con "comienzo". El bucle es bastante más complejo que lo que el diagrama te pueda parecer y de hecho se da una versión más completa en la guía técnica, pero de momento el diagrama 4 nos servirá.
 
-{{ manuales:introduccion:superglusciclo.png }}
+![Ciclo](https://www.ngpaws.com/superglus/wikires/superglusciclo.png)
 
 Te aconsejamos fervientemente que vuelvas a leer los párrafos anteriores y estudies el diagrama, hasta que entiendas como Superglús trabaja sobre una sentencia lógica antes de funcionar.
 
 Vamos a considerar la otra entrada de Respuestas que se encuentra algo mas abajo: 
 
-<code>
+```
 FIN        _        
  QUIT
  TURNS
  END
-</code>
+```
+
 
 Bien, FIN es un verbo en el vocabulario, así que como la mínima frase que Superglús considerará válida es un verbo, si FIN se teclea solo entonces ya el PARSER generará una SL de "FIN _".
 
 En su búsqueda a través de la tabla de Respuestas, Superglús encontrará la entrada que hemos visto más arriba y empezará a ejecutar los condactos.
 
-El condacto QUIT es una condición (la parte condicionante de la palabra [[glosario:condacto]]). Una condición solo decide si Superglús continúa para llevar a cabo el siguiente condacto de la lista, es decir, no toma de por sí ninguna acción, sino una decisión.
+El condacto QUIT es una condición (la parte condicionante de la palabra [[condacto]]). Una condición solo decide si Superglús continúa para llevar a cabo el siguiente condacto de la lista, es decir, no toma de por sí ninguna acción, sino una decisión.
 
-[[condactos:especiales:QUIT]] lo que hace es determinar si el siguiente condacto puede ser ejecutado, preguntándole al jugador "¿Estás seguro?". Si el contesta NO; entonces QUIT avisa a Superglús que ha hecho "algo" y este irá en busca de otra SL (dejando en paz QUIT).
+[[QUIT]] lo que hace es determinar si el siguiente condacto puede ser ejecutado, preguntándole al jugador "¿Estás seguro?". Si el contesta NO; entonces QUIT avisa a Superglús que ha hecho "algo" y este irá en busca de otra SL (dejando en paz QUIT).
 
-Esta es una forma un poco diferente de tratar las condiciones en Superglús, pero QUIT es una condición bastante especial, como veréis en el futuro. Si el jugador teclea "SI" entonces QUIT no hace nada, y deja que Superglús busque el siguiente condacto de la sentencia, que será entonces [[condactos:acciones:escritura_en_pantalla:TURNS]].
+Esta es una forma un poco diferente de tratar las condiciones en Superglús, pero QUIT es una condición bastante especial, como veréis en el futuro. Si el jugador teclea "SI" entonces QUIT no hace nada, y deja que Superglús busque el siguiente condacto de la sentencia, que será entonces [[TURNS]].
 
 TURNS es una acción que imprime "has hecho x ordenes" o "has dado x órdenes" en la pantalla, donde x es el número de frases que el jugador ha tecleado desde el comienzo del juego. Aparte de este hecho, como tú no le has dicho a Superglús que deje de buscar condactos, entonces éste continuará buscando END.
 
-[[condactos:especiales:END]] es una acción también especial que imprime "¿apetece otro juego?", o "¿quieres jugar otra partida?" en la pantalla. Si el jugador teclea "SI", entonces END reiniciará el juego con todos los objetos en sus posiciones iniciales, etc. Si el jugador dice "NO" entonces generará un error "OK", lo cual le hará salir del juego.
+[[END]] es una acción también especial que imprime "¿apetece otro juego?", o "¿quieres jugar otra partida?" en la pantalla. Si el jugador teclea "SI", entonces END reiniciará el juego con todos los objetos en sus posiciones iniciales, etc. Si el jugador dice "NO" entonces generará un error "OK", lo cual le hará salir del juego.
 
 Las otras entradas que ya están presentes en la base de datos, se hacen cargo de varios comandos estandarizados que los jugadores normalmente necesitarán en la aventura.
 
@@ -457,13 +458,13 @@ Te estarás preguntando por qué estas entradas están en una tabla y no forman 
 
 Pues bien, la razón es que, aparte del hecho de que es mucho más fácil ponerlas en una tabla que en el propio juego, TU JUEGO A LO MEJOR NO LAS NECESITA, y de esta forma las puedes borrar cuando quieras.
 
-[[condactos:especiales:DESC]] es una acción, como se comento en un capítulo anterior. De hecho, es la que se usa en la entrada "M _" de la tabla. Y esta acción hace que Superglús abandone la búsqueda por la tabla de respuestas y reDEScriba la localidad actual del jugador. También tiene varios sinónimos: mirar, describir, etc. en el Vocabulario.
+[[DESC]] es una acción, como se comento en un capítulo anterior. De hecho, es la que se usa en la entrada "M _" de la tabla. Y esta acción hace que Superglús abandone la búsqueda por la tabla de respuestas y reDEScriba la localidad actual del jugador. También tiene varios sinónimos: mirar, describir, etc. en el Vocabulario.
 
-[[condactos:acciones:grabacion_o_restauracion_de_partida:SAVE]] y [[condactos:acciones:grabacion_o_restauracion_de_partida:LOAD]] son dos acciones que permiten hacer una grabación y carga del estado actual del juego. La posición actual del juego incluye también cualquier otra pieza de información que se necesite para restaurar exactamente el juego en el mismo estado en que estaba; ello incluye los valores de las banderas, las posiciones de los objetos, y mucha más información.
+[[SAVE]] y [[LOAD]] son dos acciones que permiten hacer una grabación y carga del estado actual del juego. La posición actual del juego incluye también cualquier otra pieza de información que se necesite para restaurar exactamente el juego en el mismo estado en que estaba; ello incluye los valores de las banderas, las posiciones de los objetos, y mucha más información.
 
 Es de notar que ambos SAVE y LOAD ya de por sí hacen una acción DESC cuando han terminado. Lo cual significa que cualquier condacto que siga, será ignorado igualmente por el INPUT del jugador.
 
-[[condactos:acciones:grabacion_o_restauracion_de_partida:RAMSAVE]] y [[condactos:acciones:grabacion_o_restauracion_de_partida:RAMLOAD]] son dos acciones similares a SAVE y LOAD, excepto que ellos usan un "buffer" (área de memoria libre) para guardar la posición del juego. En realidad se usan por compatibilidad con el Professional Adventure Writing System de Spectrum, y no porque tengan sentido hoy en día.
+[[RAMSAVE]] y [[RAMLOAD]] son dos acciones similares a SAVE y LOAD, excepto que ellos usan un "buffer" (área de memoria libre) para guardar la posición del juego. En realidad se usan por compatibilidad con el Professional Adventure Writing System de Spectrum, y no porque tengan sentido hoy en día.
 
 Si a Superglús se le acaban los condactos en una lista sin haberle aclarado que ya se ha hecho (done) algo, sencillamente "caerá" hasta el final, y al darse cuenta de esto, continuará en su búsqueda de otro SL.
 
@@ -482,19 +483,19 @@ Puede estar en cuatro lugares:
 
 Vamos a ver otras dos entradas de la tabla de Respuestas:
 
-<code>
+```
 COGE TODO
  DOALL 255  ; (Parámetros: Localidad donde estás: Aquí,)
 
 COGER _
  AUTOG
  DONE
-</code>
+```
 
 Estas dos entradas son las que permiten al jugador coger cualquier objeto. Coger un objeto significa cambiar su localidad desde AQUI (255) a LLEVADO(254). Ignoremos por ahora la entrada "coge todo" y vamos a estudiar la orden "COGER _". Como dijimos antes, esa línea baja significa "cualquier palabra", así que no importa cual nombre teclee el jugador en una frase que contenga el COGER. La entrada COGER _ siempre casará (esto es lo que se llama "cargando" o "preparando" una entrada). Veamos la frase "coger la manzana": la será ignorada por Superglús porque no está en el Vocabulario, pero la SL será "coger manzana", y esto "cargará" la entrada "COGER _" cuando Superglús encuentre este condacto.
 
 
-[[condactos:acciones:objetos:AUTOG]] es una acción que AUTOmáticamente cogerá cualquier objeto que haya sido especificado por el nombre. Es donde la tabla de Palabras-Relacionadas con Objetos viene a funcionar. AUTOG mira a través de esa tabla buscando una entrada que sea similar al nombre de la SL cuando la encuentre (manzana en nuestro ejemplo) entonces sabe el número del objeto al cual se refiere (en el caso de la manzana es 3).
+[[AUTOG]] es una acción que AUTOmáticamente cogerá cualquier objeto que haya sido especificado por el nombre. Es donde la tabla de Palabras-Relacionadas con Objetos viene a funcionar. AUTOG mira a través de esa tabla buscando una entrada que sea similar al nombre de la SL cuando la encuentre (manzana en nuestro ejemplo) entonces sabe el número del objeto al cual se refiere (en el caso de la manzana es 3).
 
 Se asegura entonces de que la localidad actual de ese objeto sea AQUI que es (255) y la pasa a LLEVADA que es (254) y entonces imprime el mensaje "Ahora tengo el objeto _." donde la línea baja es reemplazada por la descripción del objeto actual, por ejemplo el que acaba de marcar el AUTOG.
 
@@ -507,10 +508,10 @@ Si no encuentra ninguna entrada, entonces hay cinco posibilidades:
 
 Si el AUTOG funciona, entonces Superglús mira el siguiente condacto.
 
-[[condactos:especiales:DONE]] solamente le dice a Superglús que la entrada ha terminado y que debe ir y buscar otra SL.
+[[DONE]] solamente le dice a Superglús que la entrada ha terminado y que debe ir y buscar otra SL.
 Ahora miraremos la entrada COGER TODO. Como habrás supuesto, esta entrada lo que hace es intentar coger todos los objetos que estén en la localidad donde estás tú.
 
-Si el jugador teclea la frase COGER TODO, el PARSER creará una sentencia lógica (SL) de "COGER TODO" y entonces hará pareja con la entrada presente en la tabla y Superglús pasará a ejecutar la acción [[condactos:acciones:otras_acciones:DOALL]].
+Si el jugador teclea la frase COGER TODO, el PARSER creará una sentencia lógica (SL) de "COGER TODO" y entonces hará pareja con la entrada presente en la tabla y Superglús pasará a ejecutar la acción [[DOALL]].
 
 DOALL es una acción que debe ser seguida con un parámetro. El parámetro nos da el número de la localidad que usaremos.
 Lo que hace DOALL es buscar la lista de localidades en la cual se encuentra cada objeto, intentando encontrar entradas que sean iguales para el parámetro que se ha dado (que en este caso es 255, una localidad especial que significa que se use la localidad en la cual el jugado esté presente).
@@ -529,9 +530,9 @@ En realidad lo que hace es saltar directamente a la acción DOALL y buscar otro 
 
 Cuando se acaban los objetos, entonces la bandera se desactiva para indicarle a Superglús que no está activo el bucle y se le dice que busque otra SL.
 
-Esto podría parecer un modo bastante complejo de ejecutar esa acción, pero si examinamos a las entradas similares que tratan de PONERSE, QUITARSE y DEJAR, veremos que utilizan el mismo mecanismo: [[condactos:acciones:objetos:AUTOD]],  [[condactos:acciones:objetos:AUTOW]] y [[condactos:acciones:objetos:AUTOR]] trabajan de una manera muy similar a AUTOG, mientras que DOALL sencillamente se limita a cambiar la localidad actual para ejecutar las acciones.
+Esto podría parecer un modo bastante complejo de ejecutar esa acción, pero si examinamos a las entradas similares que tratan de PONERSE, QUITARSE y DEJAR, veremos que utilizan el mismo mecanismo: [[AUTOD]],  [[AUTOW]] y [[AUTOR]] trabajan de una manera muy similar a AUTOG, mientras que DOALL sencillamente se limita a cambiar la localidad actual para ejecutar las acciones.
 
-Por ejemplo, usa 254 (LLEVADAS) como el parámetro en la acción [[condactos:acciones:objetos:DROP]] y también en la acción [[condactos:acciones:objetos:WEAR]] (es decir, DOALL busca todos los objetos que lleves cuando intentas dejarlos caer o ponértelos encima); y utilizará la localidad 253 (LLEVADO PUESTO ENCIMA) cuando se trata de quitarse todo. Si lo anterior te parece un poco complicado, no te preocupes de momento, porque DOALL es uno de los condactos más complejos de Superglús y poco a poco lo irás entendiendo.
+Por ejemplo, usa 254 (LLEVADAS) como el parámetro en la acción [[DROP]] y también en la acción [[WEAR]] (es decir, DOALL busca todos los objetos que lleves cuando intentas dejarlos caer o ponértelos encima); y utilizará la localidad 253 (LLEVADO PUESTO ENCIMA) cuando se trata de quitarse todo. Si lo anterior te parece un poco complicado, no te preocupes de momento, porque DOALL es uno de los condactos más complejos de Superglús y poco a poco lo irás entendiendo.
 
 Sería interesante que en este momento hagas una prueba de la aventura, y trates todos los comandos de "dejar todo", "coger todo", etc. para que el mecanismo se te haga más claro.
 
