@@ -160,6 +160,8 @@ Permite referirse a una localidad (un número de 0 a 255) mediante un identifica
 Más tarde, puede reemplazarse con: 
 
 La biblioteca de esta gran casa. 
+
+```
 ABRE PUERTA 
  AT lBiblio 
  PRESENT oLlave 
