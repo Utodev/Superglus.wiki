@@ -1,6 +1,8 @@
 
 Estas acciones modifican de alguna manera el contenido de los flags.
 
+### Comunes
+
   * [[LET]]
   * [[COPYFF]]
   * [[MINUS]]
@@ -10,11 +12,13 @@ Estas acciones modifican de alguna manera el contenido de los flags.
   * [[ADD]]
   * [[SUB]]
 
+### Multiplicación y división
 
   * [[DIV]]
   * [[MUL]]
   * [[MOD]]
 
+### Especiales
 
   * [[MOVE]]
   * [[RANDOM]]
