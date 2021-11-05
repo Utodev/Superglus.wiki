@@ -1,0 +1,3 @@
+CLS
+
+Borra la pantalla.
