@@ -1,0 +1,16 @@
+### Estilos
+* [[PAPER]]
+* [[CHARSET]]
+### Gráficos
+* [[GRAPHIC]]
+* [[PICTUREAT]]
+* [[PICTURE]]
+* [[TEXTPIC]]
+* [[MODE]]
+* [[WINSPLIT]]
+* [[STRETCH]]
+### Sonido
+* [[BEEP]]
+* [[SILENCE]]
+* [[VOLUME]]
+* [[SOUND]]
