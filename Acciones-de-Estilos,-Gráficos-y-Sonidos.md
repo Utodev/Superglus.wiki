@@ -3,8 +3,8 @@
 * [[CHARSET]]
 ### Gráficos
 * [[GRAPHIC]]
-* [[PICTUREAT]]
 * [[PICTURE]]
+* [[PICTUREAT]]
 * [[TEXTPIC]]
 * [[MODE]]
 * [[WINSPLIT]]
