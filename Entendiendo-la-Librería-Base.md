@@ -90,7 +90,7 @@ En caso de que sea un objeto pero no este a nuestro alcance (ABSENT) pondremos u
 
 Esta combinatoria de casos se dá para muchas acciones en la librería base.
 
-### Acciones sinónimas ====
+### Acciones sinónimas
 
 En ocasiones hay cosas que se pueden decir de dos maneras, o que dependiendo de algo significan algo distinto.
 
