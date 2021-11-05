@@ -17,7 +17,7 @@ El paquete de Superglús esta formado por varias aplicaciones, puedes encontrar 
 
 Colditz  es una aventura hecha por el propio mantenedor de Superglús. Además de los fuentes incluidos en la instalación de Superglús, están disponibles los fuentes completos de Colditz (multimedia incluida), compilables con Superglús 1.2.
 
-[Fuentes de Colditz](http://www.ngpaws.com/superglus/ficheros/ColditzFuentes.zip)
+[Fuentes de Colditz](https://www.ngpaws.com/superglus/ficheros/ColditzFuentes.zip)
 
 
 ## Antigua documentación offline 
@@ -26,7 +26,7 @@ En versiones anteriores la documentación venía en PDF. Esta documentación est
 
 No obstante, aquí esta el enlace al paquete de documentación antigua de Superglús, por si fuera de vuestro interés.
 
-  * [Documentación offline antigua](http://www.ngpaws.com/ficheros/olddocs/olddocsrelease.zip)
+  * [Documentación offline antigua](https://www.ngpaws.com/ficheros/olddocs/olddocsrelease.zip)
 
 
 
