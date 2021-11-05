@@ -132,5 +132,3 @@ Los formatos soportados por Glulx son:
 Como se dijo en el primer punto Superglús genera ejecutables para la máquina virtual Glulx, para la cual hay intérpretes para múltiples plataformas. Dichos interpretes no están programados por los autores de Superglús, por lo que para empezar no esta en nuestras manos.
 
 Por otro lado los autores de estos intérpretes se basan en las especificaciones Glk, las rutinas graficas y de sonido entre otras cosas en las que se basa Glulx, y dichas especificaciones indican que formatos son compatibles Glulx o no.
-
-Es posible que los autores de Superglús no estén de acuerdo con los formatos soportados pero no podemos hacer nada por cambiarlos, mas que dar la lata a Andrew Plotkin, el ‘cerebro’ detrás de Glk, pero eso lo podéis hacer también los autores de aventuras ¿no? 
