@@ -2,9 +2,9 @@
 
 
 
-  * [Instalable para Windows](http://www.ngpaws.com/superglus/ficheros/SuperglusSetup1.2.exe)
-  * [Versión en zip (portable) para Windows](http://www.ngpaws.com/superglus/ficheros/Superglus1.2.zip)
-  * [Superglús 1.0, Version Linux](http://www.ngpaws.com/superglus/ficheros/superglus1.0.tar.gz)
+  * [Instalable para Windows](https://www.ngpaws.com/superglus/ficheros/SuperglusSetup1.2.exe)
+  * [Versión en zip (portable) para Windows](https://www.ngpaws.com/superglus/ficheros/Superglus1.2.zip)
+  * [Superglús 1.0, Version Linux](https://www.ngpaws.com/superglus/ficheros/superglus1.0.tar.gz)
 
 
 ## Fuentes
