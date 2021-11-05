@@ -1,3 +1,3 @@
 MINUS [[flagno]] valor
 
-Decrementa en uno el valor del flag salvo que este valga 0.
+Decrementa el valor del flag en el valor indicado, si el resultado es menor que 0, se quedará en 0.
