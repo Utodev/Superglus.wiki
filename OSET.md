@@ -1,4 +1,4 @@
-OSET[[objno]] [[atrno]]
+OSET [[objno]] [[atrno]]
 
 Activa el atributo indicado en el objeto indicado, independientemente de su valor anterior.
 
